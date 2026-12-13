@@ -1,0 +1,11 @@
+# golangci-lint configuration for golangci-lint v1.64.x
+run:
+  timeout: 5m
+
+linters:
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
