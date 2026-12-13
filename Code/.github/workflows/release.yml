@@ -1,0 +1,16 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: build Wails release binaries and attach them to a GitHub release.
+      - name: Placeholder
+        run: echo "TODO - release pipeline for chat-p2p"

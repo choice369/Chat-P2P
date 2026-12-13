@@ -1,0 +1,16 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # TODO: set up Go and Node, install dependencies, run golangci-lint,
+      # eslint and build the Wails application.
+      - name: Placeholder
+        run: echo "TODO - CI pipeline for chat-p2p"
