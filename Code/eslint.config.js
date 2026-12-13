@@ -3,7 +3,7 @@ const globals = require('globals');
 
 module.exports = [
   {
-    ignores: ['node_modules/**', 'Code/**', '.husky/_/**'],
+    ignores: ['node_modules/**'],
   },
   js.configs.recommended,
   {

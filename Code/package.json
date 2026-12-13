@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "prepare": "husky",
+    "prepare": "cd .. && husky",
     "lint:js": "eslint .",
     "lint:go": "golangci-lint run"
   },

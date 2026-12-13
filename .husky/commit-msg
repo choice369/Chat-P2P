@@ -1,1 +1,6 @@
-npx --no -- commitlint --edit "$1"
+#!/usr/bin/env sh
+# commitlint lives in Code/, so run it from there.
+# Resolve the commit message file before changing directory.
+msg="$(git rev-parse --absolute-git-dir)/COMMIT_EDITMSG"
+cd Code || exit 1
+npx --no -- commitlint --edit "$msg"
