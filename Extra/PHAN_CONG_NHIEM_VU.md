@@ -145,7 +145,7 @@ git merge origin/main
 - [ ] Tích hợp Wails v2: dependency, `wails.json`, `//go:embed all:frontend/dist`, `App` với `OnStartup/OnShutdown/OnBeforeClose`, context hủy khi thoát.
 - [ ] `bootstrap.Run()`: config → logger → DB → storage → crypto → networking → services (auth, user, peer, chat, message, group, file, notification) → bind vào `App` → `wails.Run`. Khi nhánh khác chưa merge: dùng interface + stub để `main` luôn build được.
 - [ ] Chuyển workflow từ `Code/.github/workflows/` ra `.github/workflows/` ở root repo (GitHub chỉ đọc ở root) và hoàn thiện:
-  - CI (push `main`, pull_request): Go 1.27.x, Node 22, `npm ci`, `golangci-lint` v1.64.x, lint JS/TS, `go test ./...`, build frontend, `wails build` (cài `libgtk-3-dev`, `libwebkit2gtk-4.0-dev` trên ubuntu).
+  - CI (push `main`, pull_request): Go 1.27.x, Node 22, `npm ci`, `golangci-lint` v2.x (config `.golangci.yml` theo format v2), lint JS/TS, `go test ./...`, build frontend, `wails build` (cài `libgtk-3-dev`, `libwebkit2gtk-4.0-dev` trên ubuntu).
   - Release (tag `v*`, `workflow_dispatch`): build artifact Windows/Linux, đính kèm GitHub Release.
 - [ ] Điều phối merge theo thứ tự phụ thuộc (§6), review PR, giữ `main` luôn xanh, hỗ trợ resolve conflict `go.mod/go.sum`.
 - [ ] Cập nhật `Code/README.md` khi kiến trúc/cách chạy thay đổi.
