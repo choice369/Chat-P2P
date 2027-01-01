@@ -99,3 +99,19 @@ func (r *MessageRepository) Delete(id string) error {
 	delete(r.messages, id)
 	return nil
 }
+
+// UpdateStatus cập nhật trạng thái tn đã lưu
+func (r *MessageRepository) UpdateStatus(id string, status MessageStatus) error {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+
+	msg, exists := r.messages[id]
+	if !exists {
+		return ErrMessageNotFound
+	}
+	if err := msg.UpdateStatus(status); err != nil {
+		return err
+	}
+	r.messages[id] = msg
+	return nil
+}
